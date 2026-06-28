@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Birthday Love Story for My Wife – Sundas Gul Durrani</title>
+    <!-- Google Fonts for Luxury & Romance -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Great+Vibes&family=Montserrat:ital,wght@0,300;0,400;0,600;1,300&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Preloader & Progress Indicator -->
+    <div id="preloader">
+        <div class="preloader-content">
+            <h2 class="preloader-title">Preparing Your Gift</h2>
+            <div class="preloader-bar-container">
+                <div class="preloader-bar"></div>
+            </div>
+            <div class="preloader-percentage">0%</div>
+        </div>
+    </div>
+
+    <!-- Global Magical Canvas Background -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- ENTRY LOCKER SCREEN -->
+    <div id="locker-screen" class="active">
+        <div class="locker-overlay"></div>
+        <div class="locker-content">
+            <h1 class="locker-heading">A Secret Gift is Waiting...</h1>
+            <p class="locker-subheading">Only the Queen of My Heart can unlock it.</p>
+            
+            <!-- Antique Locker Visual -->
+            <div class="antique-locker">
+                <div class="locker-door left-door">
+                    <div class="door-panel">
+                        <div class="engraving"></div>
+                    </div>
+                </div>
+                <div class="locker-center-panel">
+                    <div class="inner-safe-decor">🎁</div>
+                </div>
+                <div class="locker-door right-door">
+                    <div class="door-panel">
+                        <div class="engraving"></div>
+                    </div>
+                </div>
+                <!-- Lock mechanism overlays the doors in the center -->
+                <div class="lock-mechanism">
+                    <!-- Keypad Display -->
+                    <div class="keypad-display">
+                        <span class="display-digits">--</span>
+                    </div>
+                    <!-- Keypad Grid -->
+                    <div class="keypad-grid">
+                        <button class="key-btn" data-val="1">1</button>
+                        <button class="key-btn" data-val="2">2</button>
+                        <button class="key-btn" data-val="3">3</button>
+                        <button class="key-btn" data-val="4">4</button>
+                        <button class="key-btn" data-val="5">5</button>
+                        <button class="key-btn" data-val="6">6</button>
+                        <button class="key-btn" data-val="7">7</button>
+                        <button class="key-btn" data-val="8">8</button>
+                        <button class="key-btn" data-val="9">9</button>
+                        <button class="key-btn reset-btn" data-val="C">C</button>
+                        <button class="key-btn" data-val="0">0</button>
+                        <button class="key-btn enter-btn" data-val="E">🔓</button>
+                    </div>
+                </div>
+                <!-- Golden light effect behind door -->
+                <div class="golden-light-burst"></div>
+            </div>
+            <p class="locker-hint">Hint: Enter the date of your birthday...</p>
+        </div>
+    </div>
+
+    <!-- MAIN INTERACTIVE HUB (Initially Hidden) -->
+    <div id="main-content">
+        <!-- Floating Music HUD -->
+        <div id="music-hud" class="hud-element">
+            <button id="music-toggle" aria-label="Toggle Music" class="hud-btn">
+                <svg class="music-icon icon-play" viewBox="0 0 24 24">
+                    <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z" fill="currentColor"/>
+                </svg>
+                <svg class="music-icon icon-pause hidden" viewBox="0 0 24 24">
+                    <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" fill="currentColor"/>
+                </svg>
+            </button>
+            <button id="music-volume" aria-label="Mute Music" class="hud-btn">
+                <svg class="volume-icon icon-unmuted" viewBox="0 0 24 24">
+                    <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z" fill="currentColor"/>
+                </svg>
+                <svg class="volume-icon icon-muted hidden" viewBox="0 0 24 24">
+                    <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.21.05-.42.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z" fill="currentColor"/>
+                </svg>
+            </button>
+            <span class="music-track-name">Romantic Piano</span>
+        </div>
+
+        <!-- Floating Story Progress Indicator (Side Dots) -->
+        <nav id="story-nav">
+            <ul class="nav-dots">
+                <li class="nav-dot active" data-slide="0"><span class="dot-tooltip">Welcome</span></li>
+                <li class="nav-dot" data-slide="1"><span class="dot-tooltip">Love Timeline</span></li>
+                <li class="nav-dot" data-slide="2"><span class="dot-tooltip">Luxury Gallery</span></li>
+                <li class="nav-dot" data-slide="3"><span class="dot-tooltip">Reasons I Love You</span></li>
+                <li class="nav-dot" data-slide="4"><span class="dot-tooltip">Memory Book</span></li>
+                <li class="nav-dot" data-slide="5"><span class="dot-tooltip">Love Notes</span></li>
+                <li class="nav-dot" data-slide="6"><span class="dot-tooltip">Heart Exploder</span></li>
+                <li class="nav-dot" data-slide="7"><span class="dot-tooltip">Wish Tree</span></li>
+                <li class="nav-dot" data-slide="8"><span class="dot-tooltip">Surprise Gift</span></li>
+                <li class="nav-dot" data-slide="9"><span class="dot-tooltip">Heart Puzzle</span></li>
+                <li class="nav-dot" data-slide="10"><span class="dot-tooltip">Sky Lanterns</span></li>
+                <li class="nav-dot" data-slide="11"><span class="dot-tooltip">Countdown</span></li>
+                <li class="nav-dot" data-slide="12"><span class="dot-tooltip">Magic Garden</span></li>
+                <li class="nav-dot" data-slide="13"><span class="dot-tooltip">The Question</span></li>
+                <li class="nav-dot" data-slide="14"><span class="dot-tooltip">Final Surprise</span></li>
+            </ul>
+        </nav>
+
+        <!-- Floating Scene Navigation Arrows -->
+        <div id="scene-arrows">
+            <button id="arrow-prev" class="arrow-btn" aria-label="Previous Page">
+                <svg viewBox="0 0 24 24" width="28" height="28"><path d="M12 8l-6 6 1.41 1.41L12 10.83l4.59 4.58L18 14z" fill="currentColor"/></svg>
+            </button>
+            <button id="arrow-next" class="arrow-btn" aria-label="Next Page">
+                <svg viewBox="0 0 24 24" width="28" height="28"><path d="M12 16l6-6-1.41-1.41L12 13.17 7.41 8.59 6 10z" fill="currentColor"/></svg>
+            </button>
+        </div>
+
+        <!-- MAIN PAGES WRAPPER -->
+        <main id="pages-container">
+
+            <!-- PAGE 1: Birthday Welcome -->
+            <section id="page-welcome" class="page-slide active-slide">
+                <div class="slide-bg-overlay"></div>
+                <div class="slide-content glass-panel center-alignment">
+                    <div class="welcome-flower-border top-flower"></div>
+                    <div class="welcome-cake-container">
+                        <span class="sparkler"></span>
+                        <div class="cake-emoji">🎂</div>
+                    </div>
+                    <h2 class="welcome-prefix-text">Happy Birthday</h2>
+                    <h1 class="welcome-title-gold">My Beautiful Wife</h1>
+                    <h2 class="welcome-name">Sundas Gul Durrani</h2>
+                    <p class="welcome-tagline">Enter the magical world of our love story...</p>
+                    <div class="welcome-flower-border bottom-flower"></div>
+                </div>
+            </section>
+
+            <!-- PAGE 2: Our Love Timeline -->
+            <section id="page-timeline" class="page-slide">
+                <div class="slide-bg-overlay"></div>
+                <div class="slide-content timeline-layout">
+                    <h2 class="section-title">Our Love Timeline</h2>
+                    <div class="timeline-container">
+                        <div class="timeline-line"></div>
+                        
+                        <!-- Event 1 -->
+                        <div class="timeline-item" data-img="01.png" data-title="When We Met ❤️" data-desc="The magical moment our paths crossed, and the stars aligned to bring us together. A day that changed my life forever.">
+                            <div class="timeline-badge"></div>
+                            <div class="timeline-card">
+                                <h3>When We Met ❤️</h3>
+                                <span class="read-more-btn">Click to open memory</span>
+                            </div>
+                        </div>
+
+                        <!-- Event 2 -->
+                        <div class="timeline-item" data-img="02.jpeg" data-title="First Smile 😊" data-desc="Your beautiful, radiant smile that warmed my soul and made me fall in love instantly. It remains my favorite sight in the world.">
+                            <div class="timeline-badge"></div>
+                            <div class="timeline-card">
+                                <h3>First Smile 😊</h3>
+                                <span class="read-more-btn">Click to open memory</span>
+                            </div>
+                        </div>
+
+                        <!-- Event 3 -->
+                        <div class="timeline-item" data-img="03.jpeg" data-title="First Memories 🌹" data-desc="The sweet laughter, deep conversations, and promises we made. A collection of precious moments locked in my heart.">
+                            <div class="timeline-badge"></div>
+                            <div class="timeline-card">
+                                <h3>First Memories 🌹</h3>
+                                <span class="read-more-btn">Click to open memory</span>
+                            </div>
+                        </div>
+
+                        <!-- Event 4 -->
+                        <div class="timeline-item" data-img="04.jpeg" data-title="Our Nikah 💍" data-desc="The day we held hands and promised each other forever in front of Allah. The most sacred and blessed day of my life.">
+                            <div class="timeline-badge"></div>
+                            <div class="timeline-card">
+                                <h3>Our Nikah 💍</h3>
+                                <span class="read-more-btn">Click to open memory</span>
+                            </div>
+                        </div>
+
+                        <!-- Event 5 -->
+                        <div class="timeline-item" data-img="05.jpeg" data-title="Today ❤️" data-desc="Every moment since has been a blessing. Standing strong, loving you deeper each day, and building our eternal tomorrow.">
+                            <div class="timeline-badge"></div>
+                            <div class="timeline-card">
+                                <h3>Today ❤️</h3>
+                                <span class="read-more-btn">Click to open memory</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PAGE 3: Gallery -->
+            <section id="page-gallery" class="page-slide">
+                <div class="slide-bg-overlay"></div>
+                <div class="slide-content gallery-layout">
+                    <h2 class="section-title">Our Romantic Gallery</h2>
+                    <div class="gallery-wrapper">
+                        <!-- We will load images 06.jpeg to 12.jpeg in this grid -->
+                        <div class="gallery-item-card" data-img="06.jpeg">
+                            <div class="gallery-img-wrapper">
+                                <img src="06.jpeg" alt="Love Memory 1" loading="lazy">
+                                <div class="gallery-hover-overlay">
+                                    <span>Zoom ❤️</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="gallery-item-card" data-img="07.jpeg">
+                            <div class="gallery-img-wrapper">
+                                <img src="07.jpeg" alt="Love Memory 2" loading="lazy">
+                                <div class="gallery-hover-overlay">
+                                    <span>Zoom ❤️</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="gallery-item-card" data-img="08.jpeg">
+                            <div class="gallery-img-wrapper">
+                                <img src="08.jpeg" alt="Love Memory 3" loading="lazy">
+                                <div class="gallery-hover-overlay">
+                                    <span>Zoom ❤️</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="gallery-item-card" data-img="09.jpeg">
+                            <div class="gallery-img-wrapper">
+                                <img src="09.jpeg" alt="Love Memory 4" loading="lazy">
+                                <div class="gallery-hover-overlay">
+                                    <span>Zoom ❤️</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="gallery-item-card" data-img="10.jpeg">
+                            <div class="gallery-img-wrapper">
+                                <img src="10.jpeg" alt="Love Memory 5" loading="lazy">
+                                <div class="gallery-hover-overlay">
+                                    <span>Zoom ❤️</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="gallery-item-card" data-img="11.jpeg">
+                            <div class="gallery-img-wrapper">
+                                <img src="11.jpeg" alt="Love Memory 6" loading="lazy">
+                                <div class="gallery-hover-overlay">
+                                    <span>Zoom ❤️</span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- PAGE 4: Reasons Why I Love You -->
+            <section id="page-reasons" class="page-slide">
+                <div class="slide-bg-overlay"></div>
+                <div class="slide-content reasons-layout">
+                    <h2 class="section-title">Reasons Why I Love You</h2>
+                    <p class="section-subtitle">Touch a card to reveal the secrets of my heart</p>
+                    <div class="reasons-grid">
+                        
+                        <!-- Reason 1 -->
+                        <div class="reason-card-container">
+                            <div class="reason-card">
+                                <div class="reason-front">
+                                    <div class="reason-badge">❤️</div>
+                                    <h3>Your Smile</h3>
+                                </div>
+                                <div class="reason-back">
+                                    <p>Your smile is like sunshine on a rainy day. It cures my worries instantly and lights up my whole world.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Reason 2 -->
+                        <div class="reason-card-container">
+                            <div class="reason-card">
+                                <div class="reason-front">
+                                    <div class="reason-badge">❤️</div>
+                                    <h3>Your Eyes</h3>
+                                </div>
+                                <div class="reason-back">
+                                    <p>Whenever I look into your eyes, I see my entire future, my home, and a beautiful depth of love.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Reason 3 -->
+                        <div class="reason-card-container">
+                            <div class="reason-card">
+                                <div class="reason-front">
+                                    <div class="reason-badge">❤️</div>
+                                    <h3>Your Kindness</h3>
+                                </div>
+                                <div class="reason-back">
+                                    <p>You have a pure, golden heart. The way you care for everyone around you makes me admire you more each day.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Reason 4 -->
+                        <div class="reason-card-container">
+                            <div class="reason-card">
+                                <div class="reason-front">
+                                    <div class="reason-badge">❤️</div>
+                                    <h3>Your Patience</h3>
+                                </div>
+                                <div class="reason-back">
+                                    <p>In all my imperfections, your gentle patience is my anchor. You keep me grounded and calm.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Reason 5 -->
+                        <div class="reason-card-container">
+                            <div class="reason-card">
+                                <div class="reason-front">
+                                    <div class="reason-badge">❤️</div>
+                                    <h3>Your Respect</h3>
+                                </div>
+                                <div class="reason-back">
+                                    <p>The way you value our relationship and show respect in everything you do makes me feel like the luckiest man alive.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Reason 6 -->
+                        <div class="reason-card-container">
+                            <div class="reason-card">
+                                <div class="reason-front">
+                                    <div class="reason-badge">❤️</div>
+                                    <h3>Your Love</h3>
+                                </div>
+                                <div class="reason-back">
+                                    <p>Your love is a warm, enveloping blanket. It's selfless, pure, and gives me the strength to conquer anything.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Reason 7 -->
+                        <div class="reason-card-container">
+                            <div class="reason-card">
+                                <div class="reason-front">
+                                    <div class="reason-badge">❤️</div>
+                                    <h3>Your Care</h3>
+                                </div>
+                                <div class="reason-back">
+                                    <p>The tiny details you remember and the ways you look after my comfort. You protect my heart so gently.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Reason 8 -->
+                        <div class="reason-card-container">
+                            <div class="reason-card">
+                                <div class="reason-front">
+                                    <div class="reason-badge">❤️</div>
+                                    <h3>Your Innocence</h3>
+                                </div>
+                                <div class="reason-back">
+                                    <p>Your childish, cute innocence and the purity of your soul make me want to shield you from the world's harshness.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Reason 9 -->
+                        <div class="reason-card-container">
+                            <div class="reason-card">
+                                <div class="reason-front">
+                                    <div class="reason-badge">❤️</div>
+                                    <h3>Your Laughter</h3>
+                                </div>
+                                <div class="reason-back">
+                                    <p>The sound of your laugh is my absolute favorite song. It fills our home with absolute joy.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Reason 10 -->
+                        <div class="reason-card-container">
+                            <div class="reason-card">
+                                <div class="reason-front">
+                                    <div class="reason-badge">❤️</div>
+                                    <h3>Your Heart</h3>
+                                </div>
+                                <div class="reason-back">
+                                    <p>You are my soulmate. Your heart beats in sync with mine, keeping us connected no matter the distance.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- PAGE 5: Memory Book -->
+            <section id="page-book" class="page-slide">
+                <div class="slide-bg-overlay"></div>
+                <div class="slide-content book-layout">
+                    <h2 class="section-title">Our Memory Album</h2>
+                    <p class="section-subtitle">Click the pages to flip through our story</p>
+                    <div class="book-container">
+                        <!-- Book Component -->
+                        <div class="luxury-book">
+                            <!-- Page 1 (Cover / Intro) -->
+                            <div class="book-page page-right active-page" id="b-page-1">
+                                <div class="page-face front-face">
+                                    <div class="book-cover-design">
+                                        <div class="ornament"></div>
+                                        <h3 class="album-title">Moments Of Us</h3>
+                                        <p class="album-subtitle">Sundas & Waqas</p>
+                                        <div class="ornament"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Page 2 (Spreads - Image 12 & Caption) -->
+                            <div class="book-page page-left" id="b-page-2">
+                                <div class="page-face front-face">
+                                    <div class="album-img-holder">
+                                        <img src="12.jpeg" alt="Memory Photo 1" loading="lazy">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="book-page page-right" id="b-page-3">
+                                <div class="page-face front-face">
+                                    <div class="album-text-holder">
+                                        <span class="decor-stamp">💍</span>
+                                        <h3>Sacred Vows</h3>
+                                        <p>The day we became one. A union blessed in the heavens. I promised to stand by you through every storm and every sunshine, keeping you safe in my arms.</p>
+                                        <span class="page-num">1</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Page 3 (Spreads - Image 13 & Caption) -->
+                            <div class="book-page page-left" id="b-page-4">
+                                <div class="page-face front-face">
+                                    <div class="album-img-holder">
+                                        <img src="13.jpeg" alt="Memory Photo 2" loading="lazy">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="book-page page-right" id="b-page-5">
+                                <div class="page-face front-face">
+                                    <div class="album-text-holder">
+                                        <span class="decor-stamp">🌹</span>
+                                        <h3>Sweet Escapes</h3>
+                                        <p>The small walks, quiet moments, and shared laughs where the world faded away and only our whispers filled the air. You are my peaceful sanctuary.</p>
+                                        <span class="page-num">2</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Page 4 (Spreads - Image 14 & Caption) -->
+                            <div class="book-page page-left" id="b-page-6">
+                                <div class="page-face front-face">
+                                    <div class="album-img-holder">
+                                        <img src="14.jpeg" alt="Memory Photo 3" loading="lazy">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="book-page page-right" id="b-page-7">
+                                <div class="page-face front-face">
+                                    <div class="album-text-holder">
+                                        <span class="decor-stamp">❤️</span>
+                                        <h3>Our Eternal Bond</h3>
+                                        <p>No matter the trials we face, our hands are joined and our hearts are locked. Each page of my life is beautiful because you are written in it.</p>
+                                        <span class="page-num">3</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Page 5 (Spreads - Image 15 & Caption) -->
+                            <div class="book-page page-left" id="b-page-8">
+                                <div class="page-face front-face">
+                                    <div class="album-img-holder">
+                                        <img src="15.jpeg" alt="Memory Photo 4" loading="lazy">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="book-page page-right" id="b-page-9">
+                                <div class="page-face front-face">
+                                    <div class="album-text-holder">
+                                        <span class="decor-stamp">⭐</span>
+                                        <h3>Dreaming Together</h3>
+                                        <p>Every single conversation with you is a window into a beautiful tomorrow. I promise to shield your dreams and make sure they all come true.</p>
+                                        <span class="page-num">4</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Page 6 (Spreads - Image 16 & Caption) -->
+                            <div class="book-page page-left" id="b-page-10">
+                                <div class="page-face front-face">
+                                    <div class="album-img-holder">
+                                        <img src="16.jpeg" alt="Memory Photo 5" loading="lazy">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="book-page page-right" id="b-page-11">
+                                <div class="page-face front-face">
+                                    <div class="album-text-holder">
+                                        <span class="decor-stamp">✨</span>
+                                        <h3>My Forever Gift</h3>
+                                        <p>You are the most precious blessing from Allah. Walking this journey with you is my ultimate reward. Happy Birthday, my love.</p>
+                                        <span class="page-num">5</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Page 7 (Spreads - Image 17 & Caption) -->
+                            <div class="book-page page-left" id="b-page-12">
+                                <div class="page-face front-face">
+                                    <div class="album-img-holder">
+                                        <img src="17.jpeg" alt="Memory Photo 6" loading="lazy">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="book-page page-right" id="b-page-13">
+                                <div class="page-face front-face">
+                                    <div class="album-text-holder">
+                                        <span class="decor-stamp">💖</span>
+                                        <h3>Soul Connection</h3>
+                                        <p>We speak the language of hearts. No matter where we are, my thoughts find their way back to you, my dear Sundas.</p>
+                                        <span class="page-num">6</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Page 8 (Spreads - Image 18 & Outro Cover) -->
+                            <div class="book-page page-left" id="b-page-14">
+                                <div class="page-face front-face">
+                                    <div class="album-img-holder">
+                                        <img src="18.png" alt="Memory Photo 7" loading="lazy">
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="book-page page-right" id="b-page-15">
+                                <div class="page-face front-face">
+                                    <div class="book-back-design">
+                                        <div class="ornament"></div>
+                                        <h3>To Be Continued...</h3>
+                                        <p>Forever & Always</p>
+                                        <div class="ornament"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PAGE 6: Love Notes Envelopes -->
+            <section id="page-envelopes" class="page-slide">
+                <div class="slide-bg-overlay"></div>
+                <div class="slide-content envelopes-layout">
+                    <h2 class="section-title">Romantic Love Notes</h2>
+                    <p class="section-subtitle">Pick an envelope to read a message sent from my soul</p>
+                    <div class="envelope-container">
+                        <!-- Envelope 1 -->
+                        <div class="envelope-wrapper" data-note="1">
+                            <div class="envelope color-crimson">
+                                <div class="envelope-flap"></div>
+                                <div class="envelope-pocket"></div>
+                                <div class="envelope-letter">
+                                    <div class="letter-content">
+                                        <h4>My Peace...</h4>
+                                        <p>My dearest Sundas, on your special day, I want to thank you for bringing serenity into my chaotic life. You are the peaceful home I always return to.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <span class="envelope-label">Note of Peace</span>
+                        </div>
+
+                        <!-- Envelope 2 -->
+                        <div class="envelope-wrapper" data-note="2">
+                            <div class="envelope color-gold">
+                                <div class="envelope-flap"></div>
+                                <div class="envelope-pocket"></div>
+                                <div class="envelope-letter">
+                                    <div class="letter-content">
+                                        <h4>My Strength...</h4>
+                                        <p>When the road gets tough, holding your hand gives me the courage to stand tall. I promise to keep fighting for us, protecting your smiles forever.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <span class="envelope-label">Note of Promise</span>
+                        </div>
+
+                        <!-- Envelope 3 -->
+                        <div class="envelope-wrapper" data-note="3">
+                            <div class="envelope color-pink">
+                                <div class="envelope-flap"></div>
+                                <div class="envelope-pocket"></div>
+                                <div class="envelope-letter">
+                                    <div class="letter-content">
+                                        <h4>My Destiny...</h4>
+                                        <p>You are the answer to all my prayers. I truly believe Allah created us for each other, and I will cherish you in this life and in Jannah.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <span class="envelope-label">Note of Destiny</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PAGE 7: Floating Hearts Exploder -->
+            <section id="page-hearts-explode" class="page-slide">
+                <div class="slide-bg-overlay"></div>
+                <!-- Interactive canvas specifically for clicking hearts and exploding them -->
+                <canvas id="hearts-canvas"></canvas>
+                <div class="slide-content hearts-interactive-layout">
+                    <h2 class="section-title">Floating Hearts</h2>
+                    <p class="section-subtitle">Click the floating hearts to burst them into magical surprises</p>
+                    <div id="heart-messages-display" class="glass-panel">
+                        <span class="default-msg">Click a heart to read its message...</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PAGE 8: Wish Tree -->
+            <section id="page-tree" class="page-slide">
+                <div class="slide-bg-overlay"></div>
+                <div class="slide-content tree-layout">
+                    <h2 class="section-title">The Magical Wish Tree</h2>
+                    <p class="section-subtitle">Touch the glowing gold leaves to receive my wishes for you</p>
+                    
+                    <div class="tree-and-wish-container">
+                        <!-- SVG Magical Tree -->
+                        <div class="tree-svg-wrapper">
+                            <svg id="magic-tree-svg" viewBox="0 0 400 400" width="100%" height="100%">
+                                <!-- Tree Trunk -->
+                                <path d="M190 380 C185 300, 160 250, 150 200 C140 180, 130 170, 110 160 C120 150, 140 160, 160 180 C170 190, 185 200, 195 240 C200 240, 205 210, 215 190 C225 170, 250 150, 280 140 C260 155, 245 170, 235 190 C220 220, 215 280, 210 380 Z" fill="#4a2c11" filter="drop-shadow(0px 2px 5px rgba(0,0,0,0.5))"/>
+                                <!-- Branches -->
+                                <path d="M165 205 C140 185, 110 190, 80 180 C105 175, 135 175, 155 190 Z" fill="#4a2c11"/>
+                                <path d="M228 208 C250 180, 290 175, 320 170 C290 170, 260 175, 238 195 Z" fill="#4a2c11"/>
+                                <path d="M185 245 C150 215, 125 160, 100 120 C115 135, 135 170, 175 220 Z" fill="#4a2c11"/>
+                                <path d="M210 240 C235 205, 265 160, 295 110 C275 135, 255 175, 220 225 Z" fill="#4a2c11"/>
+                                
+                                <!-- Interactive Glowing Leaf Nodes (Grouped & Styled in CSS) -->
+                                <g class="leaf-nodes">
+                                    <circle cx="90" cy="180" r="14" class="tree-leaf" data-wish="May your life be filled with endless laughter and sweet smiles. 😊"/>
+                                    <circle cx="75" cy="150" r="12" class="tree-leaf" data-wish="May Allah shower you with health, success, and pure happiness. 🤲"/>
+                                    <circle cx="110" cy="120" r="15" class="tree-leaf" data-wish="I wish to spend every single birthday of your life celebrating beside you. 🎂"/>
+                                    <circle cx="150" cy="100" r="13" class="tree-leaf" data-wish="May our love grow deeper, stronger, and more beautiful with each passing second. 💖"/>
+                                    <circle cx="200" cy="80" r="16" class="tree-leaf" data-wish="I wish to protect you from every sorrow and carry all your burdens on my shoulders. 🛡️"/>
+                                    <circle cx="250" cy="95" r="13" class="tree-leaf" data-wish="May your every dream and aspirations turn into reality. 🌟"/>
+                                    <circle cx="290" cy="115" r="15" class="tree-leaf" data-wish="I wish for us to build a beautiful home full of peace, love, and light. 🏡"/>
+                                    <circle cx="320" cy="165" r="12" class="tree-leaf" data-wish="May we stay together, holding hands, in this world and in Jannah. 💍"/>
+                                    <circle cx="160" cy="150" r="14" class="tree-leaf" data-wish="I wish to be the reason behind your happiest tears and widest smiles. ❤️"/>
+                                    <circle cx="240" cy="160" r="14" class="tree-leaf" data-wish="May your heart always feel the deep warmth of my unconditional love. 🌹"/>
+                                </g>
+                            </svg>
+                        </div>
+
+                        <!-- Wish Display Box -->
+                        <div id="tree-wish-box" class="glass-panel">
+                            <p class="wish-placeholder">Click a glowing leaf on the tree to see its wish...</p>
+                            <p class="wish-text hidden"></p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PAGE 9: Surprise Gift Box -->
+            <section id="page-gift" class="page-slide">
+                <div class="slide-bg-overlay"></div>
+                <div class="slide-content gift-layout">
+                    <h2 class="section-title">A Surprise Gift</h2>
+                    <p class="section-subtitle">Click the gift box to unwrap your special promise</p>
+                    
+                    <div class="gift-box-wrapper">
+                        <div class="antique-gift-box">
+                            <div class="box-lid">
+                                <div class="lid-ribbon"></div>
+                            </div>
+                            <div class="box-body">
+                                <div class="box-ribbon-v"></div>
+                                <div class="box-ribbon-h"></div>
+                            </div>
+                            <!-- Exploding particles container -->
+                            <div class="gift-explosion-glow"></div>
+                        </div>
+                    </div>
+
+                    <div id="gift-message" class="glass-panel hidden-opacity">
+                        <h3>My Promise to You</h3>
+                        <p class="promise-quote">"I Promise To Love You Forever."</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PAGE 10: Heart Puzzle -->
+            <section id="page-puzzle" class="page-slide">
+                <div class="slide-bg-overlay"></div>
+                <div class="slide-content puzzle-layout">
+                    <h2 class="section-title">Complete My Heart</h2>
+                    <p class="section-subtitle">Drag the broken heart pieces into their correct places to heal it</p>
+                    
+                    <div class="puzzle-game-area">
+                        <!-- Target Heart Outline -->
+                        <div class="target-heart-container">
+                            <div class="heart-target-silhouette"></div>
+                            <!-- Slots for pieces -->
+                            <div class="puzzle-slot slot-left" data-piece="left"></div>
+                            <div class="puzzle-slot slot-right" data-piece="right"></div>
+                            <div class="puzzle-slot slot-center" data-piece="center"></div>
+                            
+                            <!-- Healed beating heart (hidden initially) -->
+                            <div class="beating-heart-healed hidden-opacity">
+                                <span class="beating-heart-emoji">❤️</span>
+                                <h3>You Complete Me</h3>
+                            </div>
+                        </div>
+
+                        <!-- Pieces to drag -->
+                        <div class="puzzle-pieces-container">
+                            <div class="puzzle-piece piece-left" draggable="true" data-type="left" id="piece-l">
+                                <svg viewBox="0 0 100 100" width="80" height="80">
+                                    <path d="M50 80 C15 55, 10 30, 25 15 C35 5, 45 10, 50 20 Z" fill="#8B0000" stroke="#d4af37" stroke-width="1.5"/>
+                                </svg>
+                            </div>
+                            <div class="puzzle-piece piece-center" draggable="true" data-type="center" id="piece-c">
+                                <svg viewBox="0 0 100 100" width="60" height="60">
+                                    <path d="M50 20 C45 35, 55 55, 50 80 C50 80, 50 80, 50 80 C50 80, 50 80, 50 80 Z" fill="#8B0000" stroke="#d4af37" stroke-width="1.5"/>
+                                </svg>
+                            </div>
+                            <div class="puzzle-piece piece-right" draggable="true" data-type="right" id="piece-r">
+                                <svg viewBox="0 0 100 100" width="80" height="80">
+                                    <path d="M50 80 C85 55, 90 30, 75 15 C65 5, 55 10, 50 20 Z" fill="#8B0000" stroke="#d4af37" stroke-width="1.5"/>
+                                </svg>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PAGE 11: Sky Lanterns -->
+            <section id="page-lanterns" class="page-slide">
+                <div class="slide-bg-overlay"></div>
+                <!-- Canvas dedicated for sky lanterns animation -->
+                <canvas id="lanterns-canvas"></canvas>
+                <div class="slide-content lanterns-layout">
+                    <h2 class="section-title">Sky Lanterns of Wishes</h2>
+                    <p class="section-subtitle">Watch our dreams fly. Touch a lantern to read its blessing.</p>
+                    <div id="lantern-msg-box" class="glass-panel">
+                        <p class="lantern-default-text">Hover or click a lantern floating in the night sky...</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PAGE 12: Countdown Counter -->
+            <section id="page-countdown" class="page-slide">
+                <div class="slide-bg-overlay"></div>
+                <div class="slide-content countdown-layout">
+                    <h2 class="section-title">Time We Have Shared</h2>
+                    <p class="section-subtitle">Counting every beautiful second since our sacred wedding</p>
+                    
+                    <!-- Digital Clock Counters -->
+                    <div class="countdown-clock glass-panel">
+                        <div class="count-block">
+                            <span class="count-num" id="c-years">00</span>
+                            <span class="count-label">Years</span>
+                        </div>
+                        <div class="count-divider">:</div>
+                        <div class="count-block">
+                            <span class="count-num" id="c-months">00</span>
+                            <span class="count-label">Months</span>
+                        </div>
+                        <div class="count-divider">:</div>
+                        <div class="count-block">
+                            <span class="count-num" id="c-days">00</span>
+                            <span class="count-label">Days</span>
+                        </div>
+                        <div class="count-divider">:</div>
+                        <div class="count-block">
+                            <span class="count-num" id="c-hours">00</span>
+                            <span class="count-label">Hours</span>
+                        </div>
+                        <div class="count-divider">:</div>
+                        <div class="count-block">
+                            <span class="count-num" id="c-mins">00</span>
+                            <span class="count-label">Minutes</span>
+                        </div>
+                        <div class="count-divider">:</div>
+                        <div class="count-block">
+                            <span class="count-num" id="c-secs">00</span>
+                            <span class="count-label">Seconds</span>
+                        </div>
+                    </div>
+                    <p class="countdown-footnote">Every heartbeat belongs to you. ❤️</p>
+                </div>
+            </section>
+
+            <!-- PAGE 13: Magic Garden -->
+            <section id="page-garden" class="page-slide">
+                <div class="slide-bg-overlay"></div>
+                <!-- Interactive Canvas representing the interactive garden -->
+                <canvas id="garden-canvas"></canvas>
+                <div class="slide-content garden-layout">
+                    <h2 class="section-title">The Magic Garden</h2>
+                    <p class="section-subtitle">Move your cursor to blow a soft wind and watch the flowers bloom where you touch</p>
+                </div>
+            </section>
+
+            <!-- PAGE 14: The Love Question -->
+            <section id="page-question" class="page-slide">
+                <div class="slide-bg-overlay"></div>
+                <div class="slide-content question-layout glass-panel center-alignment">
+                    <h2 class="question-title">Do You Know How Much I Love You?</h2>
+                    <div class="question-btn-container">
+                        <!-- Playful interactive YES button -->
+                        <button id="btn-love-yes" class="luxury-gold-btn">YES ❤️</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PAGE 15: Final Surprise & Message -->
+            <section id="page-final" class="page-slide">
+                <div class="slide-bg-overlay"></div>
+                <div class="slide-content final-layout">
+                    <div class="letter-scroll-pane glass-panel">
+                        <!-- English Love Letter -->
+                        <div class="letter-section english-letter">
+                            <h3>Dear Sundas Gul Durrani,</h3>
+                            <p class="letter-p">Happy Birthday, My Love.</p>
+                            <p class="letter-p">Every single day with you is the most beautiful blessing of my life. You are not only my wife, you are my peace, my happiness, my smile, my home, and my biggest strength.</p>
+                            <p class="letter-p">Your smile brightens even my darkest days. Whenever I look into your eyes, I see my entire future. I never want to imagine a life without you. You are the most precious gift Allah has ever given me.</p>
+                            <p class="letter-p">I promise to love you, respect you, protect you, and stand beside you through every happiness and every difficulty.</p>
+                        </div>
+                        
+                        <div class="letter-divider">✨ 🌹 ✨</div>
+
+                        <!-- Urdu/Hindi Love Letter (Softer & respectful context as requested) -->
+                        <div class="letter-section urdu-letter">
+                            <h3>Meri pyari Sundas,</h3>
+                            <p class="letter-p">Main tumse bepanah mohabbat karta hoon. Tumhare bina main apni zindagi ko adhoora mehsoos karta hoon. Mujhe yaqeen hai ke hamari mohabbat har mushkil ka saamna kar sakti hai.</p>
+                            <p class="letter-p">Shayad raste aasan na hon, lekin jab tak hum ek dusre ka saath nahi chhodte, har manzil mumkin hai. Main hamesha tumhari izzat karunga, tumhara saath dunga aur apni poori zindagi tumhein khush rakhne ki koshish karunga.</p>
+                            <p class="letter-p">Allah se meri dua hai ke hamesha humein ek dusre ke naseeb mein rakhe.</p>
+                            <p class="letter-p">Happy Birthday, meri jaan. I love you forever.</p>
+                        </div>
+                        
+                        <div class="letter-signoff">
+                            <p>Thank you for being my soulmate. Thank you for choosing me.</p>
+                            <p class="signoff-role">Happy Birthday,</p>
+                            <p class="signoff-titles">My Queen, My Everything, My Forever,</p>
+                            <p class="signoff-names">❤️ Sundas Gul Durrani ❤️</p>
+                            <p class="signoff-foot">I Love You Forever.</p>
+                        </div>
+                    </div>
+
+                    <!-- Final giant beating heart container (fades in as scroll ends or at bottom) -->
+                    <div id="final-giant-heart" class="hidden-opacity">
+                        <div class="giant-heart-shape"></div>
+                        <h2 class="heart-text">Forever Together ❤️</h2>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Timeline Lightbox Popup Modal -->
+    <div id="timeline-modal" class="modal-overlay">
+        <div class="modal-wrapper glass-panel">
+            <button class="close-modal-btn" aria-label="Close Modal">&times;</button>
+            <div class="modal-body-content">
+                <div class="modal-img-container">
+                    <img id="modal-image" src="" alt="Timeline Detail">
+                </div>
+                <div class="modal-info-container">
+                    <h3 id="modal-title">Milestone</h3>
+                    <p id="modal-desc">Description goes here...</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Gallery Lightbox Popup Modal -->
+    <div id="gallery-modal" class="modal-overlay">
+        <div class="modal-wrapper gallery-modal-wrapper glass-panel">
+            <button class="close-modal-btn" aria-label="Close Modal">&times;</button>
+            <div class="modal-body-content">
+                <div class="modal-img-container full-width-img">
+                    <img id="gallery-modal-image" src="" alt="Gallery Detail">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
